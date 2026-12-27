@@ -34,6 +34,21 @@ This is a **source modification**, not a retail PKG, ASI plugin, or standalone g
 
 Requirements: Linux (Ubuntu 24.04 or WSL2), the pinned source checkout you are authorized to use, a configured PS5 build with Ninja/CMake and the existing built Plume/PS5 SDK. See the [pinned upstream build guide](https://github.com/elripalda/gta4-ps5/blob/85fb601a7c10133c43f87ca248d8cdbea8fa4cfe/ps5/BUILD.md) for its configuration prerequisites. Use your own legitimate game files and existing local installation. The trainer does not supply or fetch them.
 
+## Quick installation: USB or internal storage
+
+**Start with a complete, locally prepared Liberty Trainer application folder.** The GitHub source ZIP is not that folder and cannot be installed directly. Follow the [local build quick start](#quick-start) below once to produce your trainer executable. Use the locally built port folder (or a separately prepared, already-working homebrew app), your own compatible game data, and the local trainer executable.
+
+| Method | Where the complete app folder goes |
+|---|---|
+| FTP / internal storage | `/data/homebrew/<TITLE_ID>/` |
+| USB drive | `USB:/homebrew/<TITLE_ID>/` (seen by the PS5 as, for example, `/mnt/usb0/homebrew/<TITLE_ID>/`) |
+
+The title ID must match the app's own `sce_sys/param.json`. The developer's separate test app is `PPSA94014`; the upstream local build uses `PPSA94004`. Never register two applications with the same title ID or overwrite your original installed game.
+
+After copying the folder, open **ShadowMount+ → Library → Scan**. If transferring from USB to internal storage, open **Installation**, browse the USB drive, select the complete app folder, and choose a writable internal destination. The existing internal-folder workflow was tested; USB installation is documented by ShadowMount+ but has not been tested with Liberty Trainer on hardware.
+
+See the [step-by-step installation guide with the exact folder layout and FTP/USB instructions](docs/INSTALL.md#copy-a-prepared-app-folder). No downloadable ready-to-play PKG or game files are included in this repository.
+
 ## Quick start
 
 Clone **this source-only trainer repository** next to your already-prepared checkout:
